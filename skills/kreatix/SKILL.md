@@ -22,6 +22,8 @@ metadata:
 
 Kreatix is a social media scheduler for people who run many pages. One video can go to every connected page at once, each with its own platform settings. This skill talks to the Kreatix MCP server over HTTPS (JSON-RPC 2.0, stateless streamable HTTP, no session to open).
 
+If the kreatix MCP tools are already connected (for example through the Gemini CLI extension or `claude mcp add`), call them directly and skip the curl calls below.
+
 ## Setup
 
 1. Sign in at https://kreatix.cc and connect your pages.

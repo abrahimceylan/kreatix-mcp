@@ -6,6 +6,8 @@
 
 Let your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest pages, move or cancel them, and read your numbers.
 
+[![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=kreatix&config=eyJ1cmwiOiJodHRwczovL2FwaS5rcmVhdGl4LmNjL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Kreatix-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kreatix%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.kreatix.cc%252Fmcp%2522%257D)
+
 [Kreatix](https://kreatix.cc) is a social media scheduler for people who run many pages: one video goes to every connected page at once, each with its own platform settings. This repository documents its hosted MCP server. There is nothing to install or run.
 
 <p align="center"><img src="assets/demo.gif" width="800" alt="An agent asks Kreatix to post a TikTok link to a brand's Instagram, TikTok, Facebook and YouTube pages tomorrow at 18:00; Kreatix shows the plan, schedules four posts and they go out."></p>
@@ -28,7 +30,9 @@ Most agents connect with the bare address and a sign-in: add `https://api.kreati
 - **Grok**: grok.com/connectors > New Connector > Custom. Paste the address.
 - **Claude Code**: `claude mcp add --transport http --scope user kreatix https://api.kreatix.cc/mcp`, then `/mcp` in claude.
 - **Codex**: `codex mcp add kreatix --url https://api.kreatix.cc/mcp`, then `codex mcp login kreatix`.
-- **Cursor**: `{"mcpServers": {"kreatix": {"url": "https://api.kreatix.cc/mcp"}}}` in `~/.cursor/mcp.json`, then sign in when Cursor asks.
+- **Cursor**: one click, [Add to Cursor](https://cursor.com/install-mcp?name=kreatix&config=eyJ1cmwiOiJodHRwczovL2FwaS5rcmVhdGl4LmNjL21jcCJ9). Or `{"mcpServers": {"kreatix": {"url": "https://api.kreatix.cc/mcp"}}}` in `~/.cursor/mcp.json`, then sign in when Cursor asks.
+- **VS Code**: one click, [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kreatix%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.kreatix.cc%252Fmcp%2522%257D), then sign in when VS Code asks.
+- **Gemini CLI**: `gemini extensions install https://github.com/abrahimceylan/kreatix-mcp`, then `/mcp auth kreatix` in gemini. The extension adds the server and a short GEMINI.md with the posting rules.
 - **OpenClaw**: `openclaw mcp add kreatix --url https://api.kreatix.cc/mcp --transport streamable-http --auth oauth`.
 
 Each connected app gets a key named after it in Settings > AI agent; delete it there to cut the app off.

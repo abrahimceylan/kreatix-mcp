@@ -3,7 +3,7 @@
   "name": "cc.kreatix/kreatix",
   "title": "Kreatix",
   "description": "Social media scheduler, many accounts: Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://kreatix.cc/ai-agents/",
   "repository": {
     "url": "https://github.com/abrahimceylan/kreatix-mcp",
@@ -18,23 +18,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://api.kreatix.cc/mcp",
-      "headers": [
-        {
-          "name": "Authorization",
-          "description": "Your Kreatix agent key as a Bearer token. Create one at https://kreatix.cc/settings/agent",
-          "isRequired": true,
-          "isSecret": true,
-          "value": "Bearer {kreatix_key}",
-          "variables": {
-            "kreatix_key": {
-              "description": "Kreatix agent key (starts with kx_live_)",
-              "isRequired": true,
-              "isSecret": true
-            }
-          }
-        }
-      ]
+      "url": "https://api.kreatix.cc/mcp"
     }
   ]
 }

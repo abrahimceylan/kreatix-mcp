@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kreatix",
+  "version": "0.3.0",
+  "description": "Schedule videos and posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest accounts through the hosted Kreatix MCP server (OAuth sign-in), with skills to cross-post one video, plan a week of posts and report on a period.",
+  "author": {
+    "name": "Kreatix",
+    "email": "support@kreatix.cc",
+    "url": "https://kreatix.cc"
+  },
+  "homepage": "https://kreatix.cc/ai-agents/",
+  "repository": "https://github.com/abrahimceylan/kreatix-mcp/tree/main/agent-plugins/kreatix",
+  "license": "MIT",
+  "keywords": ["social-media", "scheduler", "instagram", "tiktok", "youtube", "mcp", "oauth"]
+}

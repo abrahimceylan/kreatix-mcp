@@ -4,14 +4,14 @@
 
 [![Kreatix MCP connector](https://glama.ai/mcp/connectors/cc.kreatix/kreatix/badges/score.svg)](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
-Let your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest pages, move or cancel them, and read your numbers.
+Let your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Telegram, Discord and Mastodon accounts, move or cancel them, and read your numbers. You can [try it without an account](#try-it-without-an-account) first.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=kreatix&config=eyJ1cmwiOiJodHRwczovL2FwaS5rcmVhdGl4LmNjL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Kreatix-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kreatix%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.kreatix.cc%252Fmcp%2522%257D)
 
 [Kreatix](https://kreatix.cc) is a social media scheduler for people who run many pages: one video goes to every connected page at once, each with its own platform settings. This repository documents its hosted MCP server. There is nothing to install or run.
 
 <p align="center"><img src="assets/demo.gif" width="800" alt="An agent asks Kreatix to post a TikTok link to a brand's Instagram, TikTok, Facebook and YouTube pages tomorrow at 18:00; Kreatix shows the plan, schedules four posts and they go out."></p>
-<p align="center"><sub>Example. The brands are made up. Live version: <a href="https://kreatix.cc/ai-agents/">kreatix.cc/ai-agents</a></sub></p>
+<p align="center"><sub>Live version: <a href="https://kreatix.cc/ai-agents/">kreatix.cc/ai-agents</a></sub></p>
 
 | | |
 |---|---|
@@ -20,6 +20,18 @@ Let your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X
 | Auth | Sign in with Kreatix (OAuth 2.1 with PKCE; client ID metadata documents and dynamic registration), or your Kreatix agent key as `Authorization: Bearer kx_live_...` or inside the address: `https://api.kreatix.cc/mcp/kx_live_...` |
 | MCP Registry | [`cc.kreatix/kreatix`](https://registry.modelcontextprotocol.io/v0/servers?search=cc.kreatix) |
 | Glama | [`cc.kreatix/kreatix`](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) |
+
+## Try it without an account
+
+`https://api.kreatix.cc/mcp/demo` is the same server on demo data: the same seven tools and a set of demo pages, and nothing is ever posted. No key and no sign-in.
+
+- **Claude Code**: `claude mcp add --transport http kreatix-demo https://api.kreatix.cc/mcp/demo`
+- **Codex**: `codex mcp add kreatix-demo --url https://api.kreatix.cc/mcp/demo`
+- **Cursor**: one click, [Add the demo to Cursor](https://cursor.com/install-mcp?name=kreatix-demo&config=eyJ1cmwiOiJodHRwczovL2FwaS5rcmVhdGl4LmNjL21jcC9kZW1vIn0=).
+- **VS Code**: one click, [Install the demo in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kreatix-demo%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.kreatix.cc%252Fmcp%252Fdemo%2522%257D).
+- **Any client**: `curl -s https://api.kreatix.cc/mcp/demo -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`
+
+Then ask it "Which of my pages are on TikTok?" or "Post this video to my brand group tomorrow at 18:00." When it does what you want, connect the real server below and your own pages.
 
 ## Sign in, no key
 
@@ -124,6 +136,33 @@ Other apps that speak MCP over HTTP can use the same address, with the key in a 
 
 A video can be one already in your Kreatix library, or a public YouTube, TikTok, Instagram or Facebook link that Kreatix brings in first.
 
+## REST API
+
+The same tools over plain HTTPS, for scripts and for the HTTP step in n8n, Make or Zapier. The base address is `https://api.kreatix.cc/api/v1`, with your agent key as `Authorization: Bearer kx_live_...`.
+
+| Method and path | What it does |
+|---|---|
+| `GET /me` | Who the key acts as. |
+| `GET /channels` | Your connected accounts and channels. |
+| `GET /groups` | Your groups. |
+| `GET /posts` | Planned and published posts. |
+| `POST /posts` | Schedule a post, or publish it now. |
+| `PATCH /posts/{id}` | Move a planned post. |
+| `DELETE /posts/{id}` | Cancel a planned post. |
+| `GET /stats` | Views and followers for a period. |
+| `POST /media/presign`, `POST /media/confirm` | Upload your own video file (up to 500 MB), then use its `media_url` in `POST /posts`. |
+
+Add `?dry_run=1` to `POST /posts` and Kreatix checks the request and answers what it would do, without posting anything:
+
+```bash
+curl -s -X POST "https://api.kreatix.cc/api/v1/posts?dry_run=1" \
+  -H "Authorization: Bearer $KREATIX_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"group_id": 12, "caption": "New episode is out", "media_url": "https://www.tiktok.com/@yourname/video/7431000000000000000", "publish_at": "2026-12-10T18:00:00+00:00"}'
+```
+
+The full schema is in [openapi.json](https://api.kreatix.cc/api/v1/openapi.json) (OpenAPI 3.1) and the reference is on [kreatix.cc/docs](https://kreatix.cc/docs#rest). An unknown field is named back in the error, so a typo never passes silently.
+
 ## Ask in plain words
 
 - "Post this TikTok link to all my Instagram pages tomorrow at 18:00."
@@ -143,6 +182,7 @@ A video can be one already in your Kreatix library, or a public YouTube, TikTok,
 ## Links
 
 - Setup page and guides: [kreatix.cc/ai-agents](https://kreatix.cc/ai-agents/)
+- REST API reference: [kreatix.cc/docs](https://kreatix.cc/docs#rest)
 - Compared with other schedulers: [Postiz](https://kreatix.cc/vs/postiz/), [Buffer](https://kreatix.cc/vs/buffer/), [Later](https://kreatix.cc/vs/later/), [Hootsuite](https://kreatix.cc/vs/hootsuite/), [Sprout Social](https://kreatix.cc/vs/sprout/)
 - Website: [kreatix.cc](https://kreatix.cc)
 - Support: support@kreatix.cc

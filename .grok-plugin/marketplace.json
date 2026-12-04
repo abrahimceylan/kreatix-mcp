@@ -1,0 +1,30 @@
+{
+  "name": "kreatix",
+  "description": "Kreatix for AI agents: schedule videos and posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest",
+  "owner": {
+    "name": "Kreatix",
+    "email": "support@kreatix.cc"
+  },
+  "plugins": [
+    {
+      "name": "kreatix",
+      "description": "Schedule one video or post to Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest from your agent through the hosted Kreatix MCP server. Sign in with your Kreatix account on first use (OAuth), no API key. Three skills: cross-post one video with a caption per platform, plan a week of videos, and report views and followers.",
+      "category": "productivity",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "homepage": "https://kreatix.cc/ai-agents/",
+      "keywords": [
+        "kreatix",
+        "kreatix mcp",
+        "kreatix scheduler",
+        "kreatix social media",
+        "kreatix video posting"
+      ],
+      "domains": [
+        "kreatix.cc"
+      ]
+    }
+  ]
+}

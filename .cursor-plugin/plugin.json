@@ -1,0 +1,32 @@
+{
+  "name": "kreatix",
+  "version": "0.3.0",
+  "description": "Schedule one video or post to Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest from your agent through the hosted Kreatix MCP server. Sign in with your Kreatix account on first use (OAuth), no API key. Three skills: cross-post one video with a caption per platform, plan a week of videos, and report views and followers.",
+  "author": {
+    "name": "Kreatix",
+    "email": "support@kreatix.cc",
+    "url": "https://kreatix.cc"
+  },
+  "homepage": "https://kreatix.cc/ai-agents/",
+  "repository": "https://github.com/abrahimceylan/kreatix-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "kreatix",
+    "kreatix mcp",
+    "kreatix scheduler",
+    "kreatix social media",
+    "kreatix video posting"
+  ],
+  "skills": [
+    "./agent-plugins/kreatix/skills/schedule-everywhere",
+    "./agent-plugins/kreatix/skills/weekly-plan",
+    "./agent-plugins/kreatix/skills/post-report"
+  ],
+  "mcpServers": {
+    "kreatix": {
+      "type": "http",
+      "url": "https://api.kreatix.cc/mcp"
+    }
+  }
+}

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "cc.kreatix/kreatix",
   "title": "Kreatix",
-  "description": "Social media scheduler, many accounts: Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest",
-  "version": "1.0.3",
+  "description": "Social media scheduler: run many accounts like one on Instagram, TikTok, YouTube, Facebook and X",
+  "version": "1.0.4",
   "websiteUrl": "https://kreatix.cc/ai-agents/",
   "repository": {
     "url": "https://github.com/abrahimceylan/kreatix-mcp",

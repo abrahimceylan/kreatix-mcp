@@ -1,6 +1,6 @@
 # Kreatix plugin for GitHub Copilot CLI
 
-This plugin connects GitHub Copilot CLI to the hosted [Kreatix](https://kreatix.cc) MCP server, so Copilot can schedule, move and cancel posts on your Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest accounts and read their numbers. It also adds three skills for common jobs.
+This plugin connects GitHub Copilot CLI to the hosted [Kreatix](https://kreatix.cc) MCP server, so Copilot can schedule, move and cancel posts on your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress accounts and read their numbers. It also adds three skills for common jobs.
 
 It is maintained by Kreatix. The plugin itself is MIT licensed; the Kreatix service is paid.
 

@@ -1,6 +1,6 @@
 # Kreatix
 
-The `kreatix` MCP server schedules videos and text posts on the user's connected Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest pages, moves or cancels them and reads their stats. Use its tools (`list_channels`, `list_groups`, `schedule_post`, `list_posts`, `reschedule_post`, `cancel_post`, `get_stats`) directly. The `kreatix` skill's curl calls are for agents without MCP.
+The `kreatix` MCP server schedules videos and text posts on the user's connected Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress pages, moves or cancels them and reads their stats. Use its tools (`list_channels`, `list_groups`, `schedule_post`, `list_posts`, `reschedule_post`, `cancel_post`, `get_stats`) directly. The `kreatix` skill's curl calls are for agents without MCP.
 
 ## Sign in
 

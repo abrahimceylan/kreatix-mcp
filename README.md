@@ -4,7 +4,7 @@
 
 [![Kreatix MCP connector](https://glama.ai/mcp/connectors/cc.kreatix/kreatix/badges/score.svg)](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
 
-[Kreatix](https://kreatix.cc) is a social media scheduler for people who run many accounts and want to run them like one. Its MCP server lets your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Telegram, Discord and Mastodon accounts, move or cancel them, and read your numbers. You can [try it without an account](#try-it-without-an-account) first.
+[Kreatix](https://kreatix.cc) is a social media scheduler for people who run many accounts and want to run them like one. Its MCP server lets your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress accounts, move or cancel them, and read your numbers. You can [try it without an account](#try-it-without-an-account) first.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=kreatix&config=eyJ1cmwiOiJodHRwczovL2FwaS5rcmVhdGl4LmNjL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Kreatix-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kreatix%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.kreatix.cc%252Fmcp%2522%257D)
 

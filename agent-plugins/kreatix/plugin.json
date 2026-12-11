@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kreatix",
   "version": "0.3.0",
-  "description": "Schedule videos and posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest accounts through the hosted Kreatix MCP server (OAuth sign-in), with skills to cross-post one video, plan a week of posts and report on a period.",
+  "description": "Schedule videos and posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress accounts through the hosted Kreatix MCP server (OAuth sign-in), with skills to cross-post one video, plan a week of posts and report on a period.",
   "author": {
     "name": "Kreatix",
     "email": "support@kreatix.cc",

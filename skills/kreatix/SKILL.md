@@ -1,6 +1,6 @@
 ---
 name: kreatix
-description: Schedule videos and text posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest with Kreatix, move or cancel them, and read views and follower stats.
+description: Schedule videos and text posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress with Kreatix, move or cancel them, and read views and follower stats.
 version: 1.0.0
 metadata:
   openclaw:

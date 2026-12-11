@@ -1,7 +1,7 @@
 {
   "name": "kreatix",
   "version": "1.0.0",
-  "description": "Schedule one video or post to all your Instagram, TikTok, YouTube, Facebook, X, LinkedIn and Pinterest pages, move or cancel posts and read their stats. Sign in with your Kreatix account, no key.",
+  "description": "Schedule one video or post to all your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress pages, move or cancel posts and read their stats. Sign in with your Kreatix account, no key.",
   "mcpServers": {
     "kreatix": {
       "httpUrl": "https://api.kreatix.cc/mcp"

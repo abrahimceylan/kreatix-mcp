@@ -2,7 +2,7 @@
 
 # Kreatix MCP server
 
-[![Kreatix MCP connector](https://glama.ai/mcp/connectors/cc.kreatix/kreatix/badges/score.svg)](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers)
+[![Kreatix MCP connector](https://glama.ai/mcp/connectors/cc.kreatix/kreatix/badges/score.svg)](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers) [![Listed on HookMCP](https://hookmcp.com/badge.svg)](https://hookmcp.com)
 
 [Kreatix](https://kreatix.cc) is a social media scheduler for people who run many accounts and want to run them like one. Its MCP server lets your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress accounts, move or cancel them, and read your numbers. You can [try it without an account](#try-it-without-an-account) first.
 

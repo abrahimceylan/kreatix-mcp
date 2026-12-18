@@ -1,6 +1,8 @@
 <p align="center"><img src="assets/logo.png" width="96" height="96" alt="Kreatix"></p>
 
 # Kreatix MCP server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-abrahimceylan-kreatix-mcp-09f0c640/badge.svg)](https://www.tensorblock.co/mcp/servers/github-abrahimceylan-kreatix-mcp-09f0c640)
+
 
 [![Kreatix MCP connector](https://glama.ai/mcp/connectors/cc.kreatix/kreatix/badges/score.svg)](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers) [![Listed on HookMCP](https://hookmcp.com/badge.svg)](https://hookmcp.com)
 

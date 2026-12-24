@@ -32,7 +32,7 @@ A 401 means the sign-in expired or was removed: ask the user to sign in again (i
 
 Ask for whatever is missing, in one message:
 
-- **The topics**, and for each one whether a video exists. A video is a link to the user's own public YouTube, TikTok, Instagram or Facebook post, or a video already in their Kreatix library (a `media_url` from `list_posts`). Other links and local files are refused by Kreatix.
+- **The topics**, and for each one whether a video exists. A video is one already in their Kreatix library (a `media_url` from `list_media`; a file that is only in the chat goes in through the page `create_upload_link` gives), a public direct link to a video file (.mp4, .mov, .m4v or .webm, up to 200 MB; a Google Drive or Dropbox share link of one file works), or a link to one of the user's own TikTok videos. YouTube, Instagram and Facebook post links are not imported, and a local file is uploaded in the Kreatix app first.
 - **The week**: the first day, and the user's time zone.
 - **The channels**: all, one group, or named ones.
 - **How many posts a day** (one, unless the user says otherwise), and days or hours to avoid.

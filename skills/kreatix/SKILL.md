@@ -1,6 +1,6 @@
 ---
 name: kreatix
-description: Schedule videos and text posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress with Kreatix, move or cancel them, and read views and follower stats.
+description: Schedule videos, pictures and text posts to Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Threads, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress with Kreatix, move or cancel them, and read views and follower stats.
 version: 1.0.0
 metadata:
   openclaw:
@@ -50,17 +50,21 @@ curl -s https://api.kreatix.cc/mcp \
 |---|---|---|
 | `list_channels` | The connected pages: id, platform, name, followers, groups. `can_post` is false for pages that are only shown. | `platform` (optional) |
 | `list_groups` | Page groups, for example one brand's Instagram, TikTok and YouTube. | none |
-| `schedule_post` | Plans a post on channels or a whole group, at a time or now. | `publish_at` (required), `channel_ids` or `group_id`, `caption`, `media_url`, `cover_url`, `tiktok_privacy`, `tiktok_music_confirmed`, `youtube_title`, `youtube_privacy` |
+| `schedule_post` | Plans a post (a video, a picture, several pictures or text) on channels or a whole group, at a time or now. | `publish_at` (required), `channel_ids` or `group_id`, `caption`, `media_url`, `image_urls`, `cover_url`, `tiktok_privacy`, `tiktok_music_confirmed`, `youtube_title`, `youtube_privacy` |
 | `list_posts` | Posts with status: `upcoming` (default), `recent`, `published`, `failed`. | `status`, `channel_id`, `limit` (max 100) |
 | `reschedule_post` | Moves a waiting post to another time or to now. | `post_id`, `publish_at` |
 | `cancel_post` | Deletes a waiting post so it never goes out. | `post_id` |
 | `get_stats` | Views, likes, comments and follower change for a period, with the period before, the best channels and the top posts. | `period`: `today`, `yesterday`, `7d` (default), `30d`, `90d` |
+| `get_post` | One post in full: status, link and latest numbers, or for a failed post the reason and what the user can do. | `post_id` |
+| `get_best_times` | The hours a channel's own posts got the most likes and comments (after 8 measured posts), each with `next_at` for `publish_at`. | `channel_id` (optional) |
+| `list_automations` | The comment-to-DM automations and what each one sent. | `channel_id` (optional) |
+| `set_automation` | Switches one automation on or off. Ask the user first: switched on, Kreatix messages the people who comment. | `automation_id`, `enabled` |
 
 ## Rules for the agent
 
 - Before `schedule_post`, `reschedule_post` or `cancel_post`, show the user the channels, the caption and the time, and wait for a yes.
 - Times are ISO 8601 with a UTC offset, for example `2026-11-03T18:00:00+03:00`, or the word `now`. Never send a bare `18:00`.
-- `media_url` is a video already in Kreatix (a `media_url` from `list_posts`) or a public YouTube, TikTok, Instagram or Facebook post link, which Kreatix imports first. Leave it out for a text post (Facebook, LinkedIn and X only).
+- `media_url` is a video or picture already in Kreatix (a `media_url` from `list_media` or `list_posts`, a file the user adds on the page `create_upload_link` gives, or an upload through `POST /api/v1/media/presign`), a public direct link to a file (.mp4, .mov, .m4v, .webm, .jpg, .png or .webp, up to 200 MB; a Google Drive or Dropbox share link of one file works), or a link to one of the user's own TikTok videos. YouTube, Instagram and Facebook post links are not imported. Several pictures go in `image_urls`. Leave `media_url` out for a text post: text only on every network but Instagram, TikTok, YouTube and Pinterest.
 - TikTok channels need `tiktok_privacy` and `tiktok_music_confirmed`. Both come from the user. There is no default, so ask.
 - A Pinterest video needs `cover_url` (for example a `thumbnail_url` from `list_posts`).
 - One key schedules a limited number of posts an hour, with each channel counted as one post. Do not loop. Spread big batches over time instead of sending everything `now`.

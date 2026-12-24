@@ -4,7 +4,7 @@
 
 [![Kreatix MCP connector](https://glama.ai/mcp/connectors/cc.kreatix/kreatix/badges/score.svg)](https://glama.ai/mcp/connectors/cc.kreatix/kreatix) [![Listed in Awesome MCP Servers](https://sagargupta.online/awesome-mcp-servers/badge.svg)](https://github.com/Sagargupta16/awesome-mcp-servers) [![Listed on HookMCP](https://hookmcp.com/badge.svg)](https://hookmcp.com)
 
-[Kreatix](https://kreatix.cc) is a social media scheduler for people who run many accounts and want to run them like one. Its MCP server lets your AI agent schedule posts to your Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress accounts, move or cancel them, and read your numbers. You can [try it without an account](#try-it-without-an-account) first.
+[Kreatix](https://kreatix.cc) is a social media scheduler for people who run many accounts and want to run them like one. Its MCP server lets your AI agent schedule posts to your accounts on 16 networks (Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Pinterest, Bluesky, Threads, Telegram, Discord, Mastodon, Slack, Dev.to, Hashnode and WordPress), move or cancel them, and read your numbers. You can [try it without an account](#try-it-without-an-account) first.
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=kreatix&config=eyJ1cmwiOiJodHRwczovL2FwaS5rcmVhdGl4LmNjL21jcCJ9) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Kreatix-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kreatix%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.kreatix.cc%252Fmcp%2522%257D)
 
@@ -23,7 +23,7 @@
 
 ## Try it without an account
 
-`https://api.kreatix.cc/mcp/demo` is the same server on demo data: the same seven tools and a set of demo pages, and nothing is ever posted. No key and no sign-in.
+`https://api.kreatix.cc/mcp/demo` is the same server on demo data: the same 13 tools and a set of demo pages, and nothing is ever posted. No key and no sign-in.
 
 - **Claude Code**: `claude mcp add --transport http kreatix-demo https://api.kreatix.cc/mcp/demo`
 - **Codex**: `codex mcp add kreatix-demo --url https://api.kreatix.cc/mcp/demo`
@@ -37,7 +37,7 @@ Then ask it "Which of my pages are on TikTok?" or "Post this video to my brand g
 
 Most agents connect with the bare address and a sign-in: add `https://api.kreatix.cc/mcp`, the agent opens Kreatix, you sign in and press Allow.
 
-- **Claude**: Customize > Connectors > Add > Add custom connector. Paste the address, Continue, Add, then Connect.
+- **Claude** (web, desktop, mobile and Claude Code): open [Kreatix in the Claude directory](https://claude.ai/directory/connectors/kreatix), press Connect and sign in to Kreatix.
 - **ChatGPT**: chatgpt.com/plugins > + > Add custom MCP server. Paste the address, choose OAuth, create the plugin and install it.
 - **Grok**: grok.com/connectors > New Connector > Custom. Paste the address.
 - **Claude Code**: `claude mcp add --transport http --scope user kreatix https://api.kreatix.cc/mcp`, then `/mcp` in claude.
@@ -130,13 +130,19 @@ Other apps that speak MCP over HTTP can use the same address, with the key in a 
 |---|---|
 | `list_channels` | Your connected pages, with followers and groups. |
 | `list_groups` | Your page groups: one request reaches a whole brand. |
-| `schedule_post` | A video or text post on the pages you name, now or later. |
+| `create_upload_link` | A page where you add a video or picture that is only in the chat or on your phone, with no sign-in. |
+| `list_media` | The files in your Kreatix, with the pages that already have each video. |
+| `schedule_post` | A video, a picture, a carousel or a text post on the pages you name, now or later. |
 | `list_posts` | What is planned and what went out. |
 | `reschedule_post` | Move a planned post to another time. |
 | `cancel_post` | Cancel a planned post. |
 | `get_stats` | Views, followers and follower change for a period. |
+| `get_post` | One post in full: its status, link and latest numbers, or why it failed and what to do. |
+| `get_best_times` | The hours a page's own posts got the most likes and comments, with the next such time. |
+| `list_automations` | Your comment-to-DM automations and what each one sent. |
+| `set_automation` | Switch a comment-to-DM automation on or off. |
 
-A video can be one already in your Kreatix library, or a public YouTube, TikTok, Instagram or Facebook link that Kreatix brings in first.
+The file is a video or picture already in Kreatix (a `media_url` from `list_media` or `list_posts`, a file you add on the page `create_upload_link` gives, or an upload through `POST /api/v1/media/presign`), a public direct link to a file (.mp4, .mov, .m4v, .webm, .jpg, .png or .webp, up to 200 MB; a Google Drive or Dropbox share link of one file works), or a link to one of your own TikTok videos. YouTube, Instagram and Facebook post links are not imported. A text post needs no file, on every network but Instagram, TikTok, YouTube and Pinterest.
 
 ## REST API
 
@@ -175,7 +181,7 @@ The full schema is in [openapi.json](https://api.kreatix.cc/api/v1/openapi.json)
 
 - Kreatix tells the agent to confirm the pages, the caption and the time with you before it schedules.
 - A key can post only so many times an hour, so an agent stuck in a loop cannot flood your pages.
-- The agent has the seven tools above and nothing more. It cannot delete pages, read messages or change your account.
+- The agent has the 13 tools above and nothing more. It cannot delete pages, read messages or change your account.
 
 ## Skill file
 

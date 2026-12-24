@@ -31,7 +31,7 @@ A 401 means the sign-in expired or was removed: ask the user to sign in again (i
 
 Ask for whatever is missing, in one message:
 
-- **The video link.** Kreatix accepts two kinds: the user's own public YouTube, TikTok, Instagram or Facebook post, or a video already in their Kreatix library (a `media_url` from `list_posts`). A link on another site (Drive, Dropbox, a web page), a local file or an image is refused. If that is what the user has, say so and suggest publishing the video on one of the four platforms first or uploading it in the Kreatix app. Do not try other links.
+- **The video link.** Kreatix accepts three kinds: a video already in their Kreatix library (a `media_url` from `list_media`; a file that is only in the chat goes in through the page `create_upload_link` gives), a public direct link to a video file (.mp4, .mov, .m4v or .webm, up to 200 MB; a Google Drive or Dropbox share link of one file works), or a link to one of the user's own TikTok videos. YouTube, Instagram and Facebook post links are not imported, and a web page that only shows the video or a local file is refused. If that is what the user has, say so and suggest uploading the video in the Kreatix app. Do not try other links.
 - **The goal.** What the post should achieve, in the user's words: sell a product, bring people to a page, grow followers, announce something.
 - **What the video shows.** You cannot watch the video. Write only from what the user tells you about it. If you do not know what is in it, ask.
 - **The time.** A date and time with the user's time zone. Ask for the time zone if you do not know it. Use `now` only when the user says to publish now: a post sent with `now` goes out at once and cannot be taken back.

@@ -76,7 +76,7 @@ Rules for the writing:
 
 ## Step 5: Show the plan and wait for a yes
 
-Show one table: channel, platform, time (with the UTC offset), caption, character count against the limit, and the TikTok and YouTube choices. Say how many posts this makes (each channel is one post; one connection schedules up to 100 posts an hour and up to 50 channels in one call).
+Show one table: channel, platform, time (with the UTC offset), caption, character count against the limit, and the TikTok and YouTube choices. Say how many posts this makes (each channel is one post; one connection schedules up to 500 posts an hour and up to 50 channels in one call).
 
 Schedule nothing until the user says yes to this plan. A change to the plan needs a new yes.
 

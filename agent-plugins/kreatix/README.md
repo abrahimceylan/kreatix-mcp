@@ -48,7 +48,8 @@ Copilot then has a key named after it in Kreatix under Settings > AI agent. Dele
 ## Limits
 
 - Kreatix publishes and reports. It has no shared inbox for comments and messages and no social listening.
-- One connection schedules up to 100 posts an hour, and one call takes up to 50 accounts.
+- One connection schedules up to 500 posts an hour, and one call takes up to 50 accounts.
+- The same video goes to at most 3 TikTok accounts, and to one X account in 30 days. Kreatix leaves the others out and says why.
 - Posts go out through each platform's official API, so each platform's own rules and limits apply.
 
 ## Links

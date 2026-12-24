@@ -76,7 +76,7 @@ Say only what the user told you about each video and product. No invented facts,
 
 ## Step 5: Show the plan and wait for a yes
 
-Show the table, the number of posts it makes (each channel is one post) and which rows will be scheduled now and which wait for a video. One connection schedules up to 100 posts an hour and one call takes up to 50 channels: when the plan needs more, say that the rest follows an hour later, and do that only after a new yes at that time.
+Show the table, the number of posts it makes (each channel is one post) and which rows will be scheduled now and which wait for a video. One connection schedules up to 500 posts an hour and one call takes up to 50 channels: when the plan needs more, say that the rest follows an hour later, and do that only after a new yes at that time.
 
 Schedule nothing until the user says yes to this plan. A change to the plan needs a new yes.
 
